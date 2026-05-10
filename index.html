@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduChat</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="logo">
+      <i class="fa-solid fa-comments"></i>
+      <h2>EduChat</h2>
+    </div>
+
+    <div class="profile">
+      <img src="https://i.imgur.com/6VBx3io.png" />
+      <h3 id="usernameText">Guest</h3>
+    </div>
+
+    <div class="menu">
+      <button onclick="showRoom('general')">
+        <i class="fa-solid fa-earth-africa"></i>
+        General
+      </button>
+
+      <button onclick="showRoom('coding')">
+        <i class="fa-solid fa-code"></i>
+        Coding
+      </button>
+
+      <button onclick="showRoom('science')">
+        <i class="fa-solid fa-flask"></i>
+        Science
+      </button>
+
+      <button onclick="showRoom('gaming')">
+        <i class="fa-solid fa-gamepad"></i>
+        Gaming
+      </button>
+    </div>
+
+    <div class="bottom-menu">
+      <button onclick="openSettings()">
+        <i class="fa-solid fa-gear"></i>
+        Settings
+      </button>
+    </div>
+
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="chat-container">
+
+    <div class="chat-header">
+      <h2 id="roomTitle"># General</h2>
+      <div class="online-dot"></div>
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Type a message..." />
+
+      <button onclick="sendMessage()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsModal" class="settings-modal hidden">
+
+  <div class="settings-box">
+
+    <h2>Settings</h2>
+
+    <input type="text" id="usernameInput" placeholder="Your username" />
+
+    <button onclick="saveUsername()">Save Username</button>
+
+    <button onclick="toggleTheme()">Toggle Theme</button>
+
+    <button onclick="closeSettings()">Close</button>
+
+  </div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="rooms.js"></script>
+<script type="module" src="settings.js"></script>
+<script type="module" src="notifications.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
